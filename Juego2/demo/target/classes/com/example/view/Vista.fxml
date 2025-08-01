@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Importación de clases necesarias de JavaFX -->
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<!-- Contenedor principal vertical (VBox), que apila los elementos uno debajo de otro -->
+<VBox alignment="TOP_CENTER" spacing="10.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.controller.ControladorJuego"
+      style="-fx-background-color: #96CDCF"> <!-- Color de fondo de la interfaz -->
+    <!-- Asocia esta vista al controlador Java -->
+
+    <!-- Márgenes internos del VBox para separarse de los bordes de la ventana -->
+    <padding>
+        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+    </padding>
+
+    <!-- Título principal del juego -->
+    <Label text="Juego de Tablero" styleClass="game-title">
+        <font>
+            <Font name="System Bold" size="28.0"/>
+        </font>
+    </Label>
+
+    <!-- Etiqueta para mostrar el turno actual (cambia dinámicamente en el controlador) -->
+    <Label fx:id="etiquetaTurno" text="Turno: Jugador 1 (Rojo)" styleClass="turn-label">
+        <font>
+            <Font size="18.0"/>
+        </font>
+    </Label>
+
+    <!-- Contenedor horizontal donde se colocarán los botones para elegir columnas -->
+    <HBox fx:id="contenedorBotonesColumnas" alignment="CENTER" spacing="5.0">
+        <!-- Los botones se agregan dinámicamente desde el controlador -->
+    </HBox>
+
+    <!-- Tablero del juego, representado como una cuadrícula de 6 filas por 7 columnas -->
+    <GridPane fx:id="rejillaTablero"
+              alignment="CENTER"
+              hgap="20.0" vgap="20.0"
+              styleClass="game-board">
+        <!-- Espacio horizontal y vertical entre celdas -->
+        <!-- Las celdas se generan desde el controlador y representan el estado del tablero -->
+    </GridPane>
+
+    <!-- Botón para reiniciar la partida (vinculado a un método en el controlador) -->
+    <Button text="Reiniciar Juego" onAction="#reiniciarJuego" styleClass="restart-button">
+        <font>
+            <Font size="16.0"/>
+        </font>
+    </Button>
+
+    <!-- Botón para salir del juego (vinculado a un método en el controlador) -->
+    <Button text="Salir" onAction="#salir" styleClass="menu-button" prefWidth="120" prefHeight="30">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Button>
+</VBox>

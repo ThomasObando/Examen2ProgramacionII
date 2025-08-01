@@ -1,0 +1,53 @@
+package com.example.model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public abstract class Cuenta {
+	//atributos
+	protected int numero;
+	protected double saldo;
+	protected List<Transaccion> transacciones = new ArrayList<>();
+	protected Cliente cliente;
+	//constructor
+	public Cuenta(int numero, double saldo, Cliente cliente) {
+		this.numero = numero;
+		this.saldo = saldo;
+		this.cliente = cliente;
+	}
+	//metodo deposito
+	public double deposito(double monto, Cliente cliente) {
+		saldo += monto; //suma el saldo de la cuenta mas monto del deposito
+		Transaccion transaccion = new Transaccion(TipoTransaccion.DEPOSITO, monto, Hora.getInstance().today());
+		transacciones.add(transaccion); //Guarda la transaccion (deposito)
+		return saldo;
+	}
+	//metodo retiro
+	public double retiro(double monto, Cliente cliente) {
+		if (checkCuenta(monto) == false) {
+            throw new RuntimeException("No cumple las restricciones de la cuenta.");
+        }
+		saldo -= monto; //resta el saldo de la cuenta menos monto del deposito
+		Transaccion transaccion = new Transaccion(TipoTransaccion.RETIRO, monto, Hora.getInstance().today());
+		transacciones.add(transaccion);	//Guarda la transaccion (retiro)
+		return saldo;
+	}
+	//getters
+    public List<Transaccion> getTransacciones() {
+		return transacciones;
+	}
+
+    public int getNumero() {
+		return numero;
+	}
+	
+	public Cliente getCliente() {
+		return cliente;
+	}
+	
+	public double getSaldo() {
+		return saldo;
+	}
+	//metodo abstracto checkCuenta
+	public abstract boolean checkCuenta(double monto);
+}
